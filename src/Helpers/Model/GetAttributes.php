@@ -125,7 +125,7 @@ trait GetAttributes
      *
      * @param mixed $value
      *
-     * @return \Carbon\Carbon
+     * @return Carbon
      */
     protected function asDateTime($value)
     {

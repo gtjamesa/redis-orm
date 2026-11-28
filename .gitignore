@@ -5,6 +5,5 @@ vendor
 coverage
 .phpunit.result.cache
 .idea
-.php-cs-fixer.dist.php
 .php-cs-fixer.cache
 _ide_helper_redis.php
