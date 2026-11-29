@@ -232,6 +232,27 @@ class ModelTest extends TestCase
     }
 
     /** @test */
+    public function should_cast_a_timestamp_in_the_default_timezone()
+    {
+        $timezone = date_default_timezone_get();
+        date_default_timezone_set('Europe/London');
+
+        try {
+            $model = FakeModelCasts::create([
+                'key1' => 1,
+                'key2' => 'attr2',
+                'key3' => 1561437696,
+                'key4' => 0,
+            ]);
+
+            $this->assertSame('Europe/London', $model->key3->getTimezone()->getName());
+            $this->assertSame('2019-06-25 05:41:36', $model->key3->format('Y-m-d H:i:s'));
+        } finally {
+            date_default_timezone_set($timezone);
+        }
+    }
+
+    /** @test */
     public function should_create_model_with_static_key()
     {
         $model = FakeModelStaticKey::create([
